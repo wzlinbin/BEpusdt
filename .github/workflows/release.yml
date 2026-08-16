@@ -1,11 +1,9 @@
 name: Build and Release
 on:
   workflow_dispatch:
-  create:
-    branches:
-      - main
+  push:
     tags:
-      - v*
+      - 'v*'
 jobs:
   build-release:
     runs-on: ubuntu-latest
