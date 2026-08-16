@@ -16,12 +16,12 @@
 ### 基础部署命令
 
 ```bash
-docker run -d --restart=unless-stopped -p 8080:8080 v03413/bepusdt:latest
+docker run -d --restart=unless-stopped -p 8280:8280 v03413/bepusdt:latest
 ```
 
 ### 参数说明
 
-- **端口映射 `-p 8080:8080`：** 将容器内部的 8080 端口映射到宿主机的 8080 端口，支持通过宿主机 IP 地址访问服务
+- **端口映射 `-p 8280:8280`：** 将容器内部的 8280 端口映射到宿主机的 8280 端口，支持通过宿主机 IP 地址访问服务
 - **自动重启 `--restart=unless-stopped`：** 确保容器在异常退出或系统重启后自动恢复运行
 - **镜像版本：**
     - `v03413/bepusdt:latest` - 稳定发行版（推荐生产环境使用）
@@ -36,7 +36,7 @@ docker run -d --restart=unless-stopped -p 8080:8080 v03413/bepusdt:latest
 **重要提示：** 为避免容器删除导致数据丢失，强烈建议将数据目录挂载到宿主机：
 
 ```bash
-docker run -d --restart=unless-stopped -p 8080:8080 -v [挂载路径]:/var/lib/bepusdt v03413/bepusdt:latest
+docker run -d --restart=unless-stopped -p 8280:8280 -v [挂载路径]:/var/lib/bepusdt v03413/bepusdt:latest
 ```
 
 **配置示例：**
@@ -44,7 +44,7 @@ docker run -d --restart=unless-stopped -p 8080:8080 -v [挂载路径]:/var/lib/b
 将 `[挂载路径]` 替换为宿主机实际路径，例如：
 
 ```bash
-docker run -d --restart=unless-stopped -p 8080:8080 -v /opt/bepusdt:/var/lib/bepusdt v03413/bepusdt:latest
+docker run -d --restart=unless-stopped -p 8280:8280 -v /opt/bepusdt:/var/lib/bepusdt v03413/bepusdt:latest
 ```
 
 <details>
@@ -63,7 +63,7 @@ docker run -d --restart=unless-stopped -p 8080:8080 -v /opt/bepusdt:/var/lib/bep
 ```bash
 docker run -d \
   --restart unless-stopped \
-  -p 8080:8080 \
+  -p 8280:8280 \
   -e POSTGRESQL_DSN=postgres://user:password@localhost:5432/bepusdt?sslmode=disable&connect_timeout=3 \
   v03413/bepusdt:latest
 ```
@@ -89,7 +89,7 @@ docker run -d \
 ```bash
 docker run -d \
   --restart unless-stopped \
-  -p 8080:8080 \
+  -p 8280:8280 \
   -e MYSQL_DSN=user:password@tcp(127.0.0.1:3306)/bepusdt?charset=utf8mb4&parseTime=True&loc=Local&timeout=3s&readTimeout=10s&writeTimeout=10s \
   v03413/bepusdt:latest
 ```
@@ -120,7 +120,7 @@ docker logs -f [容器ID]
 通过浏览器访问以下地址进入初始化页面：
 
 ```
-http://[服务器IP]:8080/[安全入口]
+http://[服务器IP]:8280/[安全入口]
 ```
 
 首次访问时，系统将显示安装向导。请按照提示完成初始化配置，并妥善保存管理员账号信息。

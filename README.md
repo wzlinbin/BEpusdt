@@ -52,10 +52,10 @@
 
 ## 🚀 快捷启动
 
-Docker 快速启动，执行完命令打开地址`http://服务器IP:8080`即可看到初始页面
+Docker 快速启动，执行完命令打开地址`http://服务器IP:8280`即可看到初始页面
 
 ```bash  
-docker run -d --restart=unless-stopped -p 8080:8080 v03413/bepusdt:latest
+docker run -d --restart=unless-stopped -p 8280:8280 v03413/bepusdt:latest
 ```
 ## 📃 技术文档  
 

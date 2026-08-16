@@ -25,7 +25,7 @@ var LogFlag = &cli.StringFlag{
 
 var ListenFlag = &cli.StringFlag{
 	Name:    "listen",
-	Value:   ":8080",
-	Usage:   "监听地址，格式为 ip:port，例如 :8080",
+	Value:   ":8280",
+	Usage:   "监听地址，格式为 ip:port，例如 :8280",
 	Sources: cli.EnvVars("LISTEN"),
 }
