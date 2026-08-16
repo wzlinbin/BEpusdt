@@ -1,11 +1,9 @@
 name: docker-latest
 on:
   workflow_dispatch:
-  create:
-    branches:
-      - main
+  push:
     tags:
-      - v*
+      - 'v*'
 env:
   APP_NAME: bepusdt
   DOCKERHUB_REPO: v03413/bepusdt
